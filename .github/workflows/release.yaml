@@ -43,8 +43,8 @@ jobs:
         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
         with:
           # Stay on Helm 3 latest stable; chart-releaser-action is validated against Helm 3.
-          # Re-verified 2026-11-03: latest Helm 3.x stable is v3.22.1 (Helm 4.3.0 also exists).
-          version: v3.22.1
+          # Re-verified 2026-12-08: latest Helm 3.x stable is v3.22.2 (Helm 4.3.3 also exists, intentionally kept out).
+          version: v3.22.2
 
       - name: Run chart-releaser
         uses: helm/chart-releaser-action@92c6b97fa9f664492a2592e0d1d80bc6bf378957 # v1.9.0
