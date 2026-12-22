@@ -26,9 +26,9 @@ repos:
     hooks:
     - id: helmlint
   - repo: https://github.com/norwoodj/helm-docs
-    rev: 233a2cef8557a57bae0e6d5b703493728c777b13 # v1.15.1
+    rev: fbd8c626f16ffc823093faaba73ddb495a26ce10 # v1.16.1
     hooks:
       - id: helm-docs-container
-        entry: jnorwood/helm-docs:v1.15.1
+        entry: jnorwood/helm-docs:v1.16.1
         args:
           - --chart-search-root=charts
