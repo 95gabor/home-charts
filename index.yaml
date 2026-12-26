@@ -2049,6 +2049,17 @@ entries:
     version: 0.1.2
   samba:
   - apiVersion: v2
+    appVersion: smbd-only-a3.25.1-s4.23.14-r0
+    created: "2026-12-26T23:56:48.565384928Z"
+    description: A Helm chart for Samba Time Machine on Kubernetes
+    digest: ef1cb099df818db66b2e1207cc77a4db984d04c41a73d972f5e4b3d5afe723ea
+    icon: https://www.samba.org/samba/img/samba-logo.png
+    name: samba
+    type: application
+    urls:
+    - https://github.com/95gabor/home-charts/releases/download/samba-3.1.12/samba-3.1.12.tgz
+    version: 3.1.12
+  - apiVersion: v2
     appVersion: smbd-only-a3.25.0-s4.23.14-r0
     created: "2026-12-15T09:51:42.561818089Z"
     description: A Helm chart for Samba Time Machine on Kubernetes
@@ -2300,4 +2311,4 @@ entries:
     urls:
     - https://github.com/95gabor/home-charts/releases/download/samba-0.0.1/samba-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-20T13:06:31.476303686Z"
+generated: "2026-12-26T23:56:48.565784877Z"
