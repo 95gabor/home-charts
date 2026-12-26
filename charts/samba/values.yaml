@@ -15,8 +15,8 @@ image:
   # -- Container image tag (overrides chart appVersion if set)
   # @default -- empty
   tag: ""
-  # -- Multi-arch digest for smbd-only-a3.25.0-s4.23.14-r0 (takes precedence over tag/appVersion)
-  digest: "sha256:2664c043e214fda228a1962302f0f00ef3993a53e384e26e5b4978a080e875be"
+  # -- Multi-arch digest for smbd-only-a3.25.1-s4.23.14-r0 (takes precedence over tag/appVersion)
+  digest: "sha256:c41a848390d530e07484d827a9d3a94de74a99e3bc62ca0c54d2a43e1d4ce2ba"
 
 # -- Init container image used to prepare Samba directories (multi-arch index digest)
 # @default -- See `values.yaml`
