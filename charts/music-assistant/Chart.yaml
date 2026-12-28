@@ -1,0 +1,7 @@
+apiVersion: v2
+name: music-assistant
+description: A Helm chart for the Music Assistant server on Kubernetes
+icon: https://github.com/music-assistant.png
+type: application
+version: 1.0.0
+appVersion: "2.11.3"

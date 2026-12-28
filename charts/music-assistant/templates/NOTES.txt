@@ -1,0 +1,14 @@
+Music Assistant is starting. Open the web interface and create the admin account right away:
+until then anyone who reaches it can do that.
+{{- if .Values.ingress.enabled }}
+{{- range .Values.ingress.hosts }}
+  http{{ if $.Values.ingress.tls }}s{{ end }}://{{ .host }}
+{{- end }}
+{{- else if .Values.service.loadBalancerIP }}
+  http://{{ .Values.service.loadBalancerIP }}:{{ .Values.service.port }}
+{{- else }}
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "music-assistant.fullname" . }} 8095:{{ .Values.service.port }}
+{{- end }}
+
+Home Assistant in the same cluster reaches it at
+  http://{{ include "music-assistant.fullname" . }}.{{ .Release.Namespace }}.svc.cluster.local:{{ .Values.service.port }}
