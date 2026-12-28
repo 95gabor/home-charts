@@ -1,0 +1,174 @@
+# Default values for music-assistant.
+
+# -- Image configuration for the Music Assistant server
+# @default -- See `values.yaml`
+image:
+  # -- Container image repository
+  repository: ghcr.io/music-assistant/server
+  # -- Image pull policy (IfNotPresent, Always, Never)
+  pullPolicy: IfNotPresent
+  # -- Container image tag (overrides chart appVersion if set)
+  # @default -- empty
+  tag: ""
+  # -- Optional image digest (sha256:...). When set, takes precedence over tag/appVersion
+  # @default -- empty
+  digest: ""
+
+# -- Image pull secrets for private registries
+imagePullSecrets: []
+# -- Override the name of the chart
+# @default -- empty
+nameOverride: ""
+# -- Override the full name of the chart
+# @default -- empty
+fullnameOverride: ""
+
+# -- Timezone (IANA timezone database name)
+timezone: Europe/Budapest
+# -- Log level (critical, error, warning, info, debug)
+logLevel: info
+# -- Additional environment variables
+env: []
+
+# -- Use the network of the node. Music Assistant needs it to discover players (mDNS, uPnP) and to
+# stream to most of them; the namespace then has to allow privileged pods. Without it only players
+# that are reached over a single connection work (Sendspin with a manual IP address, for example)
+hostNetwork: true
+# -- DNS policy for the pod
+# @default -- `ClusterFirstWithHostNet` with `hostNetwork`, otherwise `ClusterFirst`
+dnsPolicy: ""
+
+# -- Pod annotations
+podAnnotations: {}
+# -- Pod labels
+podLabels: {}
+# -- Priority class of the pod
+# @default -- empty
+priorityClassName: ""
+
+# -- Pod security context
+# @default -- See `values.yaml`
+podSecurityContext:
+  seccompProfile:
+    type: RuntimeDefault
+
+# -- Security context for the container. The image runs as root, but needs no capabilities
+# @default -- See `values.yaml`
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+
+# -- Service configuration (web interface and API)
+# @default -- See `values.yaml`
+service:
+  # -- Kubernetes service type (ClusterIP, NodePort, LoadBalancer)
+  type: ClusterIP
+  # -- Service port number
+  port: 8095
+  # -- Address to request from the load balancer
+  # @default -- empty
+  loadBalancerIP: ""
+  # -- External traffic policy (Cluster or Local), only for NodePort and LoadBalancer
+  # @default -- empty
+  externalTrafficPolicy: ""
+  # -- Service annotations
+  annotations: {}
+
+# -- Ingress configuration. A new server lets the first visitor create the admin account:
+# finish the setup before exposing it
+# @default -- See `values.yaml`
+ingress:
+  # -- Enable ingress resource creation
+  enabled: false
+  # -- Ingress class name
+  # @default -- empty
+  className: ""
+  # -- Ingress annotations
+  annotations: {}
+  # -- Ingress hosts
+  hosts: []
+  # - host: music.example.com
+  #   paths:
+  #     - path: /
+  #       pathType: Prefix
+  # -- TLS configuration for ingress
+  tls: []
+  # - secretName: music-assistant-tls
+  #   hosts:
+  #     - music.example.com
+
+# -- TLS certificate configuration via cert-manager
+# @default -- See `values.yaml`
+certificate:
+  # -- Enable automatic TLS certificate management using cert-manager
+  enabled: false
+  # -- Kubernetes secret name where the TLS certificate will be stored
+  secretName: music-assistant-tls
+  # -- Primary domain name for the TLS certificate
+  domain: music.example.com
+  # -- Additional hostnames to include in the certificate (SAN entries)
+  additionalHosts: []
+  # -- Certificate validity duration (e.g., "2160h" for 90 days)
+  # @default -- empty
+  duration: ""
+  # -- Time before certificate expiry to start renewal (e.g., "720h" for 30 days)
+  # @default -- empty
+  renewBefore: ""
+  # -- Certificate issuer configuration
+  # @default -- See `values.yaml`
+  issuer:
+    # -- API group of the issuer resource
+    # @default -- empty
+    group: ""
+    # -- Kind of the issuer resource (Issuer or ClusterIssuer)
+    # @default -- empty
+    kind: ""
+    # -- Name of the issuer resource
+    # @default -- empty
+    name: ""
+  # -- Private key configuration
+  privateKey: {}
+  # -- Annotations to add to the Certificate resource
+  annotations: {}
+  # -- Certificate key usages
+  usages: []
+
+# -- Persistence configuration for `/data` (library, accounts, provider logins, cache)
+# @default -- See `values.yaml`
+persistence:
+  # -- Use an existing claim instead of creating one
+  # @default -- empty
+  existingClaim: ""
+  # -- Storage class for the PVC (empty = default storage class). Prefer block storage, the data is SQLite
+  # @default -- empty
+  storageClass: ""
+  # -- Size of the persistent volume claim
+  size: 5Gi
+  # -- Access mode for the persistent volume
+  accessMode: ReadWriteOnce
+
+# -- Extra volumes for the pod, for example a music library
+extraVolumes: []
+# -- Extra volume mounts for the container (music folders go under `/media`)
+extraVolumeMounts: []
+
+# -- Resource limits and requests. Upstream asks for at least 2 GB of memory
+# @default -- See `values.yaml`
+resources:
+  limits:
+    # -- Memory limit for the container
+    memory: 2Gi
+  requests:
+    # -- CPU request for the container
+    cpu: 200m
+    # -- Memory request for the container
+    memory: 768Mi
+
+# -- Node selector for pod placement
+nodeSelector: {}
+# -- Tolerations for pod scheduling
+tolerations: []
+# -- Affinity rules for pod scheduling
+affinity: {}
