@@ -2,6 +2,17 @@ apiVersion: v1
 entries:
   home-assistant:
   - apiVersion: v2
+    appVersion: 2026.12.4
+    created: "2026-12-29T17:30:19.322167465Z"
+    description: A Helm chart for Home Assistant on Kubernetes
+    digest: c157e16d6a7d4ad2f65bb112cc5e711708aeb301af5964fc9ba16b001640ecfb
+    icon: https://github.com/home-assistant.png
+    name: home-assistant
+    type: application
+    urls:
+    - https://github.com/95gabor/home-charts/releases/download/home-assistant-15.0.4/home-assistant-15.0.4.tgz
+    version: 15.0.4
+  - apiVersion: v2
     appVersion: 2026.12.3
     created: "2026-12-20T13:06:31.475857956Z"
     description: A Helm chart for Home Assistant on Kubernetes
@@ -2323,4 +2334,4 @@ entries:
     urls:
     - https://github.com/95gabor/home-charts/releases/download/samba-0.0.1/samba-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-28T19:32:40.300600136Z"
+generated: "2026-12-29T17:30:19.322564676Z"
