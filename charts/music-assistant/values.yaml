@@ -10,9 +10,8 @@ image:
   # -- Container image tag (overrides chart appVersion if set)
   # @default -- empty
   tag: ""
-  # -- Optional image digest (sha256:...). When set, takes precedence over tag/appVersion
-  # @default -- empty
-  digest: ""
+  # -- Multi-arch digest for 2.11.3 (takes precedence over tag/appVersion; clear it when setting `image.tag`)
+  digest: "sha256:76c2bbd2aad8557a600a68861ab917f5cbe181daf041500a77a3e6481628744c"
 
 # -- Image pull secrets for private registries
 imagePullSecrets: []

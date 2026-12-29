@@ -1,6 +1,6 @@
 # samba
 
-![Version: 3.1.12](https://img.shields.io/badge/Version-3.1.12-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: smbd-only-a3.25.1-s4.23.14-r0](https://img.shields.io/badge/AppVersion-smbd-only-a3.25.1-s4.23.14-r0-informational?style=flat-square)
+![Version: 3.1.13](https://img.shields.io/badge/Version-3.1.13-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: smbd-only-a3.25.1-s4.23.15-r0](https://img.shields.io/badge/AppVersion-smbd-only-a3.25.1-s4.23.15-r0-informational?style=flat-square)
 
 A Helm chart for Samba Time Machine on Kubernetes
 
@@ -57,13 +57,13 @@ helm uninstall samba -n samba
 | fullnameOverride | string | empty | Override the full name of the chart |
 | hostNetwork | bool | `true` | Use host network for the pod |
 | image | object | See `values.yaml` | Image configuration for Samba Time Machine |
-| image.digest | string | `"sha256:c41a848390d530e07484d827a9d3a94de74a99e3bc62ca0c54d2a43e1d4ce2ba"` | Multi-arch digest for smbd-only-a3.25.1-s4.23.14-r0 (takes precedence over tag/appVersion) |
+| image.digest | string | `"sha256:7cd928672b082107f7a7269c25ddb9db60b64abfef692adcea849e3b4b874411"` | Multi-arch digest for smbd-only-a3.25.1-s4.23.15-r0 (takes precedence over tag/appVersion) |
 | image.pullPolicy | string | `"IfNotPresent"` | Image pull policy (IfNotPresent, Always, Never) |
 | image.repository | string | `"ghcr.io/servercontainers/samba"` | Container image repository for Samba Time Machine |
 | image.tag | string | empty | Container image tag (overrides chart appVersion if set) |
 | imagePullSecrets | list | `[]` | Image pull secrets for private registries |
 | initImage | object | See `values.yaml` | Init container image used to prepare Samba directories (multi-arch index digest) |
-| initImage.digest | string | `"sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4"` | Multi-arch digest for busybox:1.38.0 (takes precedence over tag when set) |
+| initImage.digest | string | `"sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5"` | Multi-arch digest for busybox:1.38.0 (takes precedence over tag when set) |
 | initImage.repository | string | `"busybox"` | Init container image repository |
 | initImage.tag | string | `"1.38.0"` | Init container image tag |
 | nameOverride | string | empty | Override the name of the chart |

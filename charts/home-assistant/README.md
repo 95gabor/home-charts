@@ -1,6 +1,6 @@
 # home-assistant
 
-![Version: 15.0.4](https://img.shields.io/badge/Version-15.0.4-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2026.12.4](https://img.shields.io/badge/AppVersion-2026.12.4-informational?style=flat-square)
+![Version: 15.0.5](https://img.shields.io/badge/Version-15.0.5-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2026.12.4](https://img.shields.io/badge/AppVersion-2026.12.4-informational?style=flat-square)
 
 A Helm chart for Home Assistant on Kubernetes
 
@@ -92,7 +92,7 @@ helm uninstall home-assistant -n home-assistant
 | ingress.hosts | list | `[]` | Ingress hosts configuration Each host can be configured with a single path (using 'path' and 'pathType') or multiple paths (using 'paths' array). If 'paths' is specified, it takes precedence. |
 | ingress.tls | list | `[]` | TLS configuration for ingress (certificate secrets) |
 | initImage | object | See `values.yaml` | Init container image used to assemble Home Assistant secrets (multi-arch index digest) |
-| initImage.digest | string | `"sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4"` | Multi-arch digest for busybox:1.38.0 (takes precedence over tag when set) |
+| initImage.digest | string | `"sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5"` | Multi-arch digest for busybox:1.38.0 (takes precedence over tag when set) |
 | initImage.repository | string | `"busybox"` | Init container image repository |
 | initImage.tag | string | `"1.38.0"` | Init container image tag |
 | nameOverride | string | empty | Override the name of the chart |
