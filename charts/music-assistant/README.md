@@ -1,6 +1,6 @@
 # music-assistant
 
-![Version: 1.0.0](https://img.shields.io/badge/Version-1.0.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.11.3](https://img.shields.io/badge/AppVersion-2.11.3-informational?style=flat-square)
+![Version: 1.0.1](https://img.shields.io/badge/Version-1.0.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 2.11.3](https://img.shields.io/badge/AppVersion-2.11.3-informational?style=flat-square)
 
 A Helm chart for the Music Assistant server on Kubernetes
 
@@ -63,7 +63,7 @@ helm uninstall music-assistant -n music-assistant
 | fullnameOverride | string | empty | Override the full name of the chart |
 | hostNetwork | bool | `true` | Use the network of the node. Music Assistant needs it to discover players (mDNS, uPnP) and to stream to most of them; the namespace then has to allow privileged pods. Without it only players that are reached over a single connection work (Sendspin with a manual IP address, for example) |
 | image | object | See `values.yaml` | Image configuration for the Music Assistant server |
-| image.digest | string | empty | Optional image digest (sha256:...). When set, takes precedence over tag/appVersion |
+| image.digest | string | `"sha256:76c2bbd2aad8557a600a68861ab917f5cbe181daf041500a77a3e6481628744c"` | Multi-arch digest for 2.11.3 (takes precedence over tag/appVersion; clear it when setting `image.tag`) |
 | image.pullPolicy | string | `"IfNotPresent"` | Image pull policy (IfNotPresent, Always, Never) |
 | image.repository | string | `"ghcr.io/music-assistant/server"` | Container image repository |
 | image.tag | string | empty | Container image tag (overrides chart appVersion if set) |
