@@ -3,6 +3,17 @@ entries:
   home-assistant:
   - apiVersion: v2
     appVersion: 2026.12.4
+    created: "2026-12-31T09:12:53.923904205Z"
+    description: A Helm chart for Home Assistant on Kubernetes
+    digest: 44b35a8ef068327f3c144b22b80ceb57e080b982a639ccbcd41a5e9213b1b3d7
+    icon: https://github.com/home-assistant.png
+    name: home-assistant
+    type: application
+    urls:
+    - https://github.com/95gabor/home-charts/releases/download/home-assistant-15.0.5/home-assistant-15.0.5.tgz
+    version: 15.0.5
+  - apiVersion: v2
+    appVersion: 2026.12.4
     created: "2026-12-29T17:30:19.322167465Z"
     description: A Helm chart for Home Assistant on Kubernetes
     digest: c157e16d6a7d4ad2f65bb112cc5e711708aeb301af5964fc9ba16b001640ecfb
@@ -2061,6 +2072,17 @@ entries:
   music-assistant:
   - apiVersion: v2
     appVersion: 2.11.3
+    created: "2026-12-31T09:12:54.124440186Z"
+    description: A Helm chart for the Music Assistant server on Kubernetes
+    digest: 443636d605addee2a369250101867d787a8382c5b6ecba64e008b8a868cbf824
+    icon: https://github.com/music-assistant.png
+    name: music-assistant
+    type: application
+    urls:
+    - https://github.com/95gabor/home-charts/releases/download/music-assistant-1.0.1/music-assistant-1.0.1.tgz
+    version: 1.0.1
+  - apiVersion: v2
+    appVersion: 2.11.3
     created: "2026-12-28T19:32:40.300341674Z"
     description: A Helm chart for the Music Assistant server on Kubernetes
     digest: ef3e9f3ccfed67d2e3093c4e74f8db4060753e6fbfa63df83a67db1e0afdca78
@@ -2071,6 +2093,17 @@ entries:
     - https://github.com/95gabor/home-charts/releases/download/music-assistant-1.0.0/music-assistant-1.0.0.tgz
     version: 1.0.0
   samba:
+  - apiVersion: v2
+    appVersion: smbd-only-a3.25.1-s4.23.15-r0
+    created: "2026-12-31T09:12:54.305540352Z"
+    description: A Helm chart for Samba Time Machine on Kubernetes
+    digest: 1a5fd3193bd0464ddf8c00a51064a94207a7a8001baceee896f6572b999cf1ca
+    icon: https://www.samba.org/samba/img/samba-logo.png
+    name: samba
+    type: application
+    urls:
+    - https://github.com/95gabor/home-charts/releases/download/samba-3.1.13/samba-3.1.13.tgz
+    version: 3.1.13
   - apiVersion: v2
     appVersion: smbd-only-a3.25.1-s4.23.14-r0
     created: "2026-12-26T23:56:48.565384928Z"
@@ -2334,4 +2367,4 @@ entries:
     urls:
     - https://github.com/95gabor/home-charts/releases/download/samba-0.0.1/samba-0.0.1.tgz
     version: 0.0.1
-generated: "2026-12-29T17:30:19.322564676Z"
+generated: "2026-12-31T09:12:54.305952487Z"
